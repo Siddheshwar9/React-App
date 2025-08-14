@@ -7,7 +7,7 @@ function App() {
   let myvariable = 345;
   return(
     <>
-      <Header title="My Todos List" searchbar={true}/>
+      <Header searchbar={true}/>
       <Todos/>
       <Footer/>
     </>

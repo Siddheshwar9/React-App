@@ -2,12 +2,17 @@ import './App.css';
 import Header from "./MyComponents/Header";
 import Todos from "./MyComponents/Todos";//rafc ke wajah se import ke wajah se ise curly braces me daalna pad rha kyuki ye default nhi hai acc to code with harry but ab work karta hai without braces //
 import Footer from "./MyComponents/Footer";
+import { useState } from "react";
 
 function App() {
-  const onDelete=()=>{
-    console.log ("i am on delete");
+  const onDelete=(todo)=>{
+    console.log ("i am on delete",todo);
+    setTodos(todos.filter((e)=>{
+      return e!==todo;
+    }))
+
   }
-  let todos=[
+  const [todos,setTodos]=useState([
     {
       sno:1,
       title: "Go To the market",
@@ -23,7 +28,7 @@ function App() {
       title: "Go To the ghat",
       desc: "You need to go to the market to get this job done3"
     },
-  ]
+  ])
   return(
     <>
       <Header searchbar={false}/>

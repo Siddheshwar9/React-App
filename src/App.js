@@ -4,6 +4,9 @@ import Todos from "./MyComponents/Todos";//rafc ke wajah se import ke wajah se i
 import Footer from "./MyComponents/Footer";
 
 function App() {
+  const onDelete=()=>{
+    console.log ("i am on delete");
+  }
   let todos=[
     {
       sno:1,
@@ -24,7 +27,7 @@ function App() {
   return(
     <>
       <Header searchbar={false}/>
-      <Todos todos={todos}/>
+      <Todos todos={todos} onDelete={onDelete}/>
       <Footer/>
     </>
   );

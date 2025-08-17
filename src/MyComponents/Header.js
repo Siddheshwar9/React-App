@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 
-export default function Header({ title = "Your title here", searchbar = true }){
+export default function Header({ title = "My Todo List", searchbar = true }){
   return (
     <>
       <nav className="navbar navbar-expand-lg bg-body-tertiary">

@@ -3,13 +3,14 @@ import Header from "./MyComponents/Header";
 import Todos from "./MyComponents/Todos";
 import Footer from "./MyComponents/Footer";
 import AddTodo from "./MyComponents/AddTodo";
+import About from "./MyComponents/About";
 import { useState, useEffect } from "react";
-import {
+import { 
   BrowserRouter as Router,
-  Switch,
+  Routes,
   Route,
   Link
-} from "react-router-dom"
+} from "react-router-dom";
 
 function App() {
   let initTodo;
@@ -43,10 +44,19 @@ function App() {
 
   return (
     <>
+    <Router>
       <Header searchbar={false} />
-      <AddTodo Submit={addTodo} />
-      <Todos todos={todos} onDelete={onDelete} />
+      <Routes>
+        <Route path="/" element={
+          <>
+            <AddTodo Submit={addTodo} />
+            <Todos todos={todos} onDelete={onDelete} />
+          </>
+        } />
+        <Route path="/about" element={<About />} />
+      </Routes>
       <Footer />
+    </Router>
     </>
   );
 }

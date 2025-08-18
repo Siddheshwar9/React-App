@@ -11,10 +11,7 @@ const Todos = ({ todos, onDelete }) => {
       <h3 className="my-3">Todos List</h3>
       {todos.length === 0 ? "No Todos to display" :
         todos.map((todo) => {
-          return (
-            <>
-              <Todoitems todo={todo} key={todo.sno} onDelete={onDelete} /><hr></hr>
-            </>
+          return (<Todoitems todo={todo} key={todo.sno} onDelete={onDelete} />
           )
         })
       }
